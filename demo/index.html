@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Modules — Full Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#">Modules</a>
+      <nav class="nav">
+        <a href="#timer">Timer</a>
+        <a href="#tabs">Tabs</a>
+        <a href="#accordion">Accordion</a>
+        <a href="#form">Form</a>
+        <a href="#toast">Toast</a>
+      </nav>
+      <button class="btn btn--sm" type="button" data-reveal>Modal</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="timer">
+      <div class="container">
+        <p class="badge">initTimer</p>
+        <h1>Countdown to launch</h1>
+        <p class="lead">Updates every second. Fires <code>onEnd</code> when time is up.</p>
+
+        <div class="timer scoreboard" id="launch-timer">
+          <div class="timer__item">
+            <span class="timer__value" id="pixel-days">00</span>
+            <span class="timer__label">days</span>
+          </div>
+          <div class="timer__item">
+            <span class="timer__value" id="pixel-hours">00</span>
+            <span class="timer__label">hours</span>
+          </div>
+          <div class="timer__item">
+            <span class="timer__value" id="pixel-minutes">00</span>
+            <span class="timer__label">min</span>
+          </div>
+          <div class="timer__item">
+            <span class="timer__value" id="pixel-seconds">00</span>
+            <span class="timer__label">sec</span>
+          </div>
+        </div>
+
+        <button class="btn" type="button" data-reveal>Open modal</button>
+      </div>
+    </section>
+
+    <section class="section" id="tabs">
+      <div class="container container--md">
+        <p class="badge">initTabs</p>
+        <h2>Tabs with animation</h2>
+        <p class="lead">Switch panels with an optional fade transition.</p>
+
+        <div class="tabs">
+          <div class="tabs__nav menu">
+            <button class="tabs__btn menu-item" type="button">Overview</button>
+            <button class="tabs__btn menu-item" type="button">Modules</button>
+            <button class="tabs__btn menu-item" type="button">API</button>
+          </div>
+          <div class="tabs__panels">
+            <div class="tabs__panel panel">
+              <h3>Overview</h3>
+              <p>A set of dependency-free vanilla JS modules: forms, modals, tabs, timer, accordion, and toast.</p>
+            </div>
+            <div class="tabs__panel panel">
+              <h3>Modules</h3>
+              <p>Tabs, Timer, Form Simple, Form Replace, Modal, Accordion, Toast. Animation is built-in and can be disabled via options.</p>
+            </div>
+            <div class="tabs__panel panel">
+              <h3>API</h3>
+              <p>Each module is an <code>init...(options)</code> function. Returns control methods such as open, close, show, stop, and more.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="accordion">
+      <div class="container container--md">
+        <p class="badge">initAccordion</p>
+        <h2>Accordion / FAQ</h2>
+        <p class="lead">One open item at a time. Content wrapper is created automatically when needed.</p>
+
+        <div class="accordion">
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button">Any dependencies?</button>
+            <div class="accordion__panel">
+              <div class="accordion__content">No. All modules are pure JavaScript.</div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button">How do I disable animation?</button>
+            <div class="accordion__panel">
+              <p>Pass <code>animation: false</code> in the module options.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button">How many modules are included?</button>
+            <div class="accordion__panel">
+              <div class="accordion__content">Seven: tabs, timer, form-simple, form-replace, modal, accordion, toast.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="form">
+      <div class="container container--sm">
+        <p class="badge">initFormReplace</p>
+        <h2>Form with content replace</h2>
+        <p class="lead">After submit, the card fades into a success or error state.</p>
+
+        <div class="card form-card">
+          <form class="contact-form">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="3" placeholder="Your message" required></textarea>
+            </div>
+            <button class="btn btn--block" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="toast">
+      <div class="container container--sm">
+        <p class="badge">initFormSimple + initToast</p>
+        <h2>Simple form + Toast</h2>
+        <p class="lead">Submit without replacing the layout. Feedback is shown as a toast.</p>
+
+        <form class="simple-form card">
+          <div class="field">
+            <label for="sub-email">Email for subscription</label>
+            <input id="sub-email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <button class="btn btn--block" type="submit">Subscribe</button>
+        </form>
+
+        <div class="btn-row" style="margin-top: 20px">
+          <button class="btn btn--sm" type="button" id="toast-info">Toast info</button>
+          <button class="btn btn--sm btn--success" type="button" id="toast-ok">Toast success</button>
+          <button class="btn btn--sm btn--error" type="button" id="toast-err">Toast error</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Vanilla JS Modules Demo</span>
+      <span>7 modules · no dependencies</span>
+    </div>
+  </footer>
+
+  <div class="modal fade" hidden>
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" data-dismiss aria-label="Close">&times;</button>
+      <h2 class="modal__title">initModal</h2>
+      <p class="modal__text">
+        Close via the X button, overlay click, or Escape. Scrollbar width is compensated so the page does not jump.
+      </p>
+      <form class="modal-form" id="modal-form">
+        <input type="email" name="email" placeholder="Email" required />
+        <button class="btn btn--block" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

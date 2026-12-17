@@ -1,0 +1,21 @@
+{
+  "name": "vanilla-js-modules",
+  "version": "1.0.0",
+  "description": "Lightweight UI modules in pure JavaScript: tabs, modal, forms, accordion, toast, timer",
+  "type": "module",
+  "keywords": [
+    "javascript",
+    "vanilla-js",
+    "ui",
+    "tabs",
+    "modal",
+    "accordion",
+    "toast",
+    "form",
+    "timer"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "demo": "npx --yes serve demo"
+  }
+}

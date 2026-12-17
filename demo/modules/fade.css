@@ -1,0 +1,37 @@
+:root {
+  --fade-ms: 250ms;
+  --fade-offset-x: 0px;
+  --fade-offset-y: 8px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.fade {
+  transition:
+    opacity var(--fade-ms) ease,
+    transform var(--fade-ms) ease;
+}
+
+.fade.is-hiding {
+  opacity: 0;
+  transform: translate(var(--fade-offset-x), var(--fade-offset-y));
+}
+
+/* Modal: backdrop only opacity; dialog moves */
+.modal.fade.is-hiding {
+  transform: none;
+}
+
+.modal__dialog {
+  transition: transform var(--fade-ms) ease;
+}
+
+.modal.is-hiding .modal__dialog {
+  transform: scale(0.95) translate(var(--fade-offset-x), var(--fade-offset-y));
+}
+
+body.is-modal-open {
+  overflow: hidden;
+}
