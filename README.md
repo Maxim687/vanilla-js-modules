@@ -49,6 +49,10 @@ For modules that use fade animation, also include:
 
 ## Demo
 
+Live demo: `https://maxim687.github.io/vanilla-js-modules/`
+
+Run locally:
+
 ```bash
 npm run demo
 # or: npx serve demo
